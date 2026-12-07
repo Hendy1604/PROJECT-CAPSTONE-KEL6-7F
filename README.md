@@ -40,10 +40,23 @@ bagi perempuan usia 45–65 tahun (perimenopause hingga pascamenopause).
 
 ## Menjalankan Secara Lokal
 
+Prasyarat: Node.js 20.9+ dan PostgreSQL 14+ (lokal atau Neon).
+
 ```bash
-npm install
+cp .env.example .env      # lalu sesuaikan DATABASE_URL
+npm install               # otomatis menjalankan prisma generate
+npm run db:migrate        # membuat tabel sesuai ERD
+npm run db:seed           # mengisi katalog latihan
 npm run dev
 ```
+
+| Script | Fungsi |
+| --- | --- |
+| `npm run dev` | Server pengembangan |
+| `npm test` | Unit test (Vitest) |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Pemeriksaan tipe TypeScript |
+| `npm run db:studio` | Melihat isi database (Prisma Studio) |
 
 Buka <http://localhost:3000>.
 

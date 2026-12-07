@@ -53,12 +53,47 @@ npm run dev
 | Script | Fungsi |
 | --- | --- |
 | `npm run dev` | Server pengembangan |
-| `npm test` | Unit test (Vitest) |
+| `npm test` | Unit test rule engine & validasi (Vitest) |
+| `npm run test:e2e` | E2E test alur utama (Playwright: Chromium + WebKit) |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Pemeriksaan tipe TypeScript |
 | `npm run db:studio` | Melihat isi database (Prisma Studio) |
 
 Buka <http://localhost:3000>.
+
+## Struktur Kode
+
+```
+src/
+├── app/                  # halaman & Route Handler (Next.js App Router)
+│   ├── (auth)/           # /login, /register, Server Action auth
+│   ├── assessment/       # wizard assessment 4 langkah
+│   ├── hasil/            # hasil level per komponen
+│   └── api/              # /api/auth/*, /api/assessments
+├── components/           # komponen UI (design system MenoFit)
+├── lib/
+│   ├── rules/            # RULE ENGINE (TypeScript murni, deterministik)
+│   ├── validation/       # skema Zod bersama klien & server
+│   ├── auth/             # Better Auth + Data Access Layer
+│   └── data/             # akses database per fitur
+└── proxy.ts              # proteksi halaman (pengganti middleware)
+prisma/                   # skema, migrasi, seed katalog latihan
+tests/unit, tests/e2e     # Vitest & Playwright
+```
+
+## API
+
+| Method | Endpoint | Fungsi | Status |
+| --- | --- | --- | --- |
+| POST | `/api/auth/*` | Registrasi dan login (Better Auth) | ✅ |
+| POST | `/api/assessments` | Simpan assessment, hitung level | ✅ |
+| GET | `/api/assessments/latest` | Hasil assessment terakhir | ✅ |
+| GET | `/api/plans/current` | Jadwal minggu berjalan | ⏳ Sprint berikutnya |
+| GET | `/api/sessions/:id` | Detail sesi latihan | ⏳ |
+| POST | `/api/sessions/:id/report` | Laporan pasca-sesi + progresi | ⏳ |
+| GET | `/api/progress` | Riwayat & grafik | ⏳ |
+
+Semua endpoint selain `/api/auth/*` mewajibkan sesi login (401 bila tidak).
 
 ## Progres
 

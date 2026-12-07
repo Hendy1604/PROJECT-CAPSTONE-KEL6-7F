@@ -1,0 +1,200 @@
+// Skema database MBG — mengikuti ERD (Gambar 2, System Design Report).
+// Merah (data pengguna & riwayat): users, assessments, user_component_levels,
+// weekly_plans, plan_sessions, session_exercises, session_reports.
+// Biru (katalog): exercises.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum MenopausePhase {
+  perimenopause
+  menopause
+  postmenopause
+}
+
+enum PlanStatus {
+  active
+  paused
+}
+
+enum SessionType {
+  strength
+  balance
+  flexibility
+}
+
+enum SessionStatus {
+  planned
+  done
+  skipped
+}
+
+enum Difficulty {
+  easy
+  ok
+  hard
+}
+
+enum ProgressionAction {
+  UP
+  DOWN
+  SAME
+  STOP
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  /// Waktu pengguna menyetujui pemrosesan data kesehatan (UU PDP No. 27/2022).
+  dataConsentAt DateTime? @map("data_consent_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  assessments     Assessment[]
+  componentLevels UserComponentLevel[]
+  weeklyPlans     WeeklyPlan[]
+
+  @@map("users")
+}
+
+model Assessment {
+  id               String         @id @default(cuid())
+  userId           String         @map("user_id")
+  age              Int
+  heightCm         Float          @map("height_cm")
+  weightKg         Float          @map("weight_kg")
+  menopausePhase   MenopausePhase @map("menopause_phase")
+  /// Jawaban skrining Ya/Tidak (divalidasi Zod).
+  screeningAnswers Json           @map("screening_answers")
+  /// Hasil tes kebugaran; null = dilewati (divalidasi Zod).
+  fitnessResults   Json           @map("fitness_results")
+  /// Hasil per komponen dari Level Scorer.
+  componentResults Json           @map("component_results")
+  flags            Json
+  overallLevel     Int            @map("overall_level")
+  focusComponent   String         @map("focus_component")
+  ruleVersion      String         @map("rule_version")
+  createdAt        DateTime       @default(now()) @map("created_at")
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weeklyPlans WeeklyPlan[]
+
+  @@index([userId, createdAt])
+  @@map("assessments")
+}
+
+model UserComponentLevel {
+  userId          String   @map("user_id")
+  component       String
+  level           Int
+  consecutiveEasy Int      @default(0) @map("consecutive_easy")
+  consecutivePain Int      @default(0) @map("consecutive_pain")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, component])
+  @@map("user_component_levels")
+}
+
+model WeeklyPlan {
+  id           String     @id @default(cuid())
+  userId       String     @map("user_id")
+  assessmentId String     @map("assessment_id")
+  weekNo       Int        @map("week_no")
+  startDate    DateTime   @map("start_date") @db.Date
+  overallLevel Int        @map("overall_level")
+  status       PlanStatus @default(active)
+  createdAt    DateTime   @default(now()) @map("created_at")
+
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assessment Assessment    @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  sessions   PlanSession[]
+
+  @@unique([userId, weekNo])
+  @@map("weekly_plans")
+}
+
+model PlanSession {
+  id           String        @id @default(cuid())
+  weeklyPlanId String        @map("weekly_plan_id")
+  /// 1 = Senin … 7 = Minggu
+  dayOfWeek    Int           @map("day_of_week")
+  sessionType  SessionType   @map("session_type")
+  focus        String?
+  durationMin  Int           @map("duration_min")
+  status       SessionStatus @default(planned)
+  completedAt  DateTime?     @map("completed_at")
+
+  weeklyPlan WeeklyPlan        @relation(fields: [weeklyPlanId], references: [id], onDelete: Cascade)
+  exercises  SessionExercise[]
+  report     SessionReport?
+
+  @@unique([weeklyPlanId, dayOfWeek])
+  @@map("plan_sessions")
+}
+
+model Exercise {
+  id         String   @id
+  name       String
+  component  String
+  level      Int
+  /// Langkah gerakan (array string).
+  steps      Json
+  safetyNote String   @map("safety_note")
+  /// Tag kontraindikasi/varian: high_impact, deep_knee_flexion, supported, no_support, dumbbell.
+  tags       String[]
+  /// true = gerakan ditahan dalam detik (mis. plank), false = ulangan.
+  timed      Boolean  @default(false)
+  priority   Int      @default(100)
+  videoUrl   String?  @map("video_url")
+  posterUrl  String?  @map("poster_url")
+
+  sessionExercises SessionExercise[]
+
+  @@index([component, level])
+  @@map("exercises")
+}
+
+model SessionExercise {
+  id            String  @id @default(cuid())
+  planSessionId String  @map("plan_session_id")
+  exerciseId    String  @map("exercise_id")
+  orderNo       Int     @map("order_no")
+  sets          Int
+  /// Ulangan, atau detik untuk gerakan tahan (lihat isTimed).
+  repsOrSeconds Int     @map("reps_or_seconds")
+  isTimed       Boolean @default(false) @map("is_timed")
+  skipped       Boolean @default(false)
+
+  planSession PlanSession @relation(fields: [planSessionId], references: [id], onDelete: Cascade)
+  exercise    Exercise    @relation(fields: [exerciseId], references: [id])
+
+  @@unique([planSessionId, orderNo])
+  @@map("session_exercises")
+}
+
+model SessionReport {
+  id            String            @id @default(cuid())
+  planSessionId String            @unique @map("plan_session_id")
+  difficulty    Difficulty
+  pain          Boolean
+  action        ProgressionAction
+  component     String
+  levelBefore   Int               @map("level_before")
+  levelAfter    Int               @map("level_after")
+  createdAt     DateTime          @default(now()) @map("created_at")
+
+  planSession PlanSession @relation(fields: [planSessionId], references: [id], onDelete: Cascade)
+
+  @@map("session_reports")
+}

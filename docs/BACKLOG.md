@@ -6,8 +6,8 @@ Status: `To Do` → `Doing` → `Done`. ID mengikuti System Design & Project Pla
 | --- | --- | --- | --- | --- |
 | DES-01 | Desain UI/UX 7 layar + System Design | Seluruh tim | Minggu 2 | Done |
 | INF-01 | Inisialisasi repo Next.js + TS, Prisma, ESLint, CI | Hendy, Agil | Minggu 3 | Doing |
-| NFR-04 | Autentikasi, proteksi halaman & endpoint | Vita, Afif | Minggu 3 | To Do |
-| FR-01 | Wizard assessment 4 langkah + POST /api/assessments | Afif, Vita | Minggu 3–4 | To Do |
+| NFR-04 | Autentikasi, proteksi halaman & endpoint | Vita, Afif | Minggu 3 | Done |
+| FR-01 | Wizard assessment 4 langkah + POST /api/assessments | Afif, Vita | Minggu 3–4 | Doing |
 | FR-02 | Level Scorer + aturan skrining + unit test | Agil | Minggu 3–4 | Done |
 | FR-03 | Plan Generator + jadwal mingguan | Agil, Vita, Afif | Minggu 4–5 | To Do |
 | FR-04 | Halaman sesi latihan + seed latihan | Afif, Vellia | Minggu 4–5 | To Do |

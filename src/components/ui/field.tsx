@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
 export const inputClass =
-  "min-h-14 w-full rounded-[var(--radius-card)] border-2 border-ink bg-white px-4 text-lg outline-none placeholder:text-ink-soft/60 focus:border-accent aria-invalid:border-accent";
+  "min-h-14 rounded-[var(--radius-card)] border-2 border-ink bg-white px-4 text-lg outline-none placeholder:text-ink-soft/60 focus:border-accent aria-invalid:border-accent";
 
 /** Label + input + pesan error yang terhubung lewat aria-describedby. */
 export function Field({
@@ -20,7 +20,7 @@ export function Field({
       </label>
       <input
         id={id}
-        className={inputClass}
+        className={cn(inputClass, "w-full")}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         {...props}

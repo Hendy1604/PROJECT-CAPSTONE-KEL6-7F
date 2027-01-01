@@ -4,12 +4,8 @@
 
 1. Buat project di <https://neon.tech>, region **Asia Pacific (Singapore)**.
 2. Salin *connection string* (format `postgresql://…?sslmode=require`).
-3. Dari laptop, jalankan migrasi dan seed ke database Neon:
-
-```bash
-DATABASE_URL="postgresql://…neon.tech/neondb?sslmode=require" npx prisma migrate deploy
-DATABASE_URL="postgresql://…neon.tech/neondb?sslmode=require" npx prisma db seed
-```
+3. Migrasi dan seed berjalan otomatis saat build di Vercel (script `vercel-build`:
+   `prisma migrate deploy && prisma db seed && next build`). Seed aman diulang (upsert).
 
 ## 2. Aplikasi (Vercel)
 
@@ -23,8 +19,8 @@ DATABASE_URL="postgresql://…neon.tech/neondb?sslmode=require" npx prisma db se
 | `BETTER_AUTH_URL` | URL produksi, mis. `https://menofit.vercel.app` |
 | `APP_TIME_ZONE` | `Asia/Jakarta` (opsional) |
 
-3. Deploy. Perintah build bawaan `npm run build` sudah cukup (`postinstall`
-   menjalankan `prisma generate`).
+3. Deploy. Vercel otomatis memakai script `vercel-build` (migrasi + seed + build);
+   `postinstall` menjalankan `prisma generate`.
 
 ## 3. Setelah deploy
 

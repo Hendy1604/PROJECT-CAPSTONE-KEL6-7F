@@ -414,7 +414,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Angkat bahu ke arah telinga, putar ke belakang, lalu turunkan.",
       "Ulangi perlahan, kemudian putar ke arah depan.",
     ],
-    youtubeId: "UTT194HT78k",
+    youtubeId: "Os_VOKPUbFk",
     safetyNote: "Gerakkan perlahan dalam rentang yang nyaman.",
   },
   {

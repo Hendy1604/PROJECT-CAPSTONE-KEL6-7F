@@ -11,8 +11,8 @@ Status: `To Do` → `Doing` → `Done`. ID mengikuti System Design & Project Pla
 | FR-02 | Level Scorer + aturan skrining + unit test | Agil | Minggu 3–4 | Done |
 | FR-03 | Plan Generator + jadwal mingguan | Agil, Vita, Afif | Minggu 4–5 | Done |
 | FR-04 | Halaman sesi latihan + seed latihan | Afif, Vellia | Minggu 4–5 | Done |
-| FR-05 | Form laporan pasca-sesi + API | Afif, Vita | Minggu 5 | To Do |
-| FR-06 | Progression Engine | Agil, Vita | Minggu 5–6 | To Do |
+| FR-05 | Form laporan pasca-sesi + API | Afif, Vita | Minggu 5 | Done |
+| FR-06 | Progression Engine | Agil, Vita | Minggu 5–6 | Done |
 | FR-07 | Dashboard riwayat & grafik | Afif, Vita | Minggu 6 | To Do |
 | NFR-01 | Aksesibilitas + uji SUS | Afif, Vellia | Minggu 6–7 | To Do |
 | NFR-02 | Optimasi performa (lazy-load, Lighthouse) | Hendy | Minggu 7 | To Do |
@@ -35,6 +35,6 @@ Target demo: login → isi assessment → hasil level per komponen dan fokus dar
 
 - [x] FR-03 Plan Generator + halaman jadwal mingguan
 - [x] FR-04 Halaman sesi latihan + video
-- [ ] FR-05 Laporan pasca-sesi
-- [ ] FR-06 Progression Engine (naik/turun/tetap/hentikan)
+- [x] FR-05 Laporan pasca-sesi
+- [x] FR-06 Progression Engine (naik/turun/tetap/hentikan)
 - [ ] FR-07 Dashboard progres

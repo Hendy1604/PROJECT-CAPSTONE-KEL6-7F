@@ -10,7 +10,7 @@ Status: `To Do` → `Doing` → `Done`. ID mengikuti System Design & Project Pla
 | FR-01 | Wizard assessment 4 langkah + POST /api/assessments | Afif, Vita | Minggu 3–4 | Done |
 | FR-02 | Level Scorer + aturan skrining + unit test | Agil | Minggu 3–4 | Done |
 | FR-03 | Plan Generator + jadwal mingguan | Agil, Vita, Afif | Minggu 4–5 | Done |
-| FR-04 | Halaman sesi latihan + seed latihan | Afif, Vellia | Minggu 4–5 | To Do |
+| FR-04 | Halaman sesi latihan + seed latihan | Afif, Vellia | Minggu 4–5 | Done |
 | FR-05 | Form laporan pasca-sesi + API | Afif, Vita | Minggu 5 | To Do |
 | FR-06 | Progression Engine | Agil, Vita | Minggu 5–6 | To Do |
 | FR-07 | Dashboard riwayat & grafik | Afif, Vita | Minggu 6 | To Do |
@@ -34,7 +34,7 @@ Target demo: login → isi assessment → hasil level per komponen dan fokus dar
 ## Sprint M4 — Integrated Prototype (Minggu 5–6)
 
 - [x] FR-03 Plan Generator + halaman jadwal mingguan
-- [ ] FR-04 Halaman sesi latihan + video
+- [x] FR-04 Halaman sesi latihan + video
 - [ ] FR-05 Laporan pasca-sesi
 - [ ] FR-06 Progression Engine (naik/turun/tetap/hentikan)
 - [ ] FR-07 Dashboard progres

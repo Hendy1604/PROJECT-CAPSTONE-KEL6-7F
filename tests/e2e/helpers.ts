@@ -34,3 +34,37 @@ export async function answerScreening(page: Page, yes: number[] = []) {
   }
   await page.getByRole("button", { name: "Lanjut" }).click();
 }
+
+/** Registrasi + assessment contoh mockup (Level 2) → berakhir di /hasil. */
+export async function onboardMockupUser(page: Page) {
+  await register(page);
+  await fillProfile(page);
+  await answerScreening(page);
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  const values: Record<string, string> = {
+    "fit-cardio": "80",
+    "fit-upper_strength": "8",
+    "fit-lower_strength": "12",
+    "fit-core": "30",
+    "fit-balance": "35",
+    "fit-flexibility": "0",
+  };
+  for (const [id, v] of Object.entries(values)) await page.locator(`#${id}`).fill(v);
+  await page.getByRole("button", { name: "Hitung level saya" }).click();
+  await expect(page).toHaveURL(/\/hasil$/);
+}
+
+export interface PlanSessionJson {
+  id: string;
+  dayOfWeek: number;
+  sessionType: string;
+  focus: string;
+  status: string;
+  exerciseCount: number;
+}
+
+export async function currentPlan(page: Page) {
+  const res = await page.request.get("/api/plans/current");
+  expect(res.status()).toBe(200);
+  return (await res.json()).plan as { status: string; overallLevel: number; sessions: PlanSessionJson[] };
+}

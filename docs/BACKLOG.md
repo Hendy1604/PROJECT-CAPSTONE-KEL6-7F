@@ -14,11 +14,11 @@ Status: `To Do` → `Doing` → `Done`. ID mengikuti System Design & Project Pla
 | FR-05 | Form laporan pasca-sesi + API | Afif, Vita | Minggu 5 | Done |
 | FR-06 | Progression Engine | Agil, Vita | Minggu 5–6 | Done |
 | FR-07 | Dashboard riwayat & grafik | Afif, Vita | Minggu 6 | Done |
-| NFR-01 | Aksesibilitas + uji SUS | Afif, Vellia | Minggu 6–7 | To Do |
-| NFR-02 | Optimasi performa (lazy-load, Lighthouse) | Hendy | Minggu 7 | To Do |
-| NFR-03 | Golden test konsistensi rule engine | Vellia, Agil | Minggu 4–6 | Doing |
+| NFR-01 | Aksesibilitas + uji SUS | Afif, Vellia | Minggu 6–7 | Doing |
+| NFR-02 | Optimasi performa (lazy-load, Lighthouse) | Hendy | Minggu 7 | Doing |
+| NFR-03 | Golden test konsistensi rule engine | Vellia, Agil | Minggu 4–6 | Done |
 | NFR-05 | Uji kompatibilitas Chrome & Safari | Vellia | Minggu 7 | To Do |
-| DOC-01 | Dokumentasi teknis + materi demo | Vellia, Hendy | Minggu 7–8 | To Do |
+| DOC-01 | Dokumentasi teknis + materi demo | Vellia, Hendy | Minggu 7–8 | Doing |
 
 ## Sprint M3 — Prototype v1 (Minggu 3–4)
 
@@ -38,3 +38,21 @@ Target demo: login → isi assessment → hasil level per komponen dan fokus dar
 - [x] FR-05 Laporan pasca-sesi
 - [x] FR-06 Progression Engine (naik/turun/tetap/hentikan)
 - [x] FR-07 Dashboard progres
+
+Catatan Sprint M4:
+
+- Jadwal disusun ulang di tempat saat level berubah, sehingga tautan sesi tetap valid.
+- Hitungan nyeri berturut-turut dihitung per sesi (lintas komponen) sebagai penafsiran
+  paling aman dari Gambar 3.
+- 64 unit test dan 13 skenario E2E (dijalankan di Chromium mobile/desktop dan WebKit di CI).
+
+## Sprint M5 — Final (Minggu 7–8)
+
+- [x] NFR-02 Video dimuat hanya saat diputar (poster ringan, youtube-nocookie)
+- [x] NFR-03 Uji determinisme rule engine (100× input sama → output sama)
+- [x] NFR-04 Sesi milik pengguna lain → 404 (diuji E2E)
+- [ ] NFR-01 Uji SUS dengan 5–8 responden perempuan 45–65 tahun
+- [ ] NFR-02 Ukur Lighthouse di URL produksi (target Performance ≥ 80)
+- [ ] NFR-05 Uji manual di Safari iPhone
+- [ ] Deploy produksi Vercel + Neon (lihat docs/DEPLOY.md)
+- [ ] Materi demo & laporan akhir

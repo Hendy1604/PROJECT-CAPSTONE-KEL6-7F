@@ -22,6 +22,9 @@
 3. Deploy. Vercel otomatis memakai script `vercel-build` (migrasi + seed + build);
    `postinstall` menjalankan `prisma generate`.
 
+Fungsi server dijalankan di region Singapura (`sin1`, diatur di `vercel.json`) agar
+dekat dengan database Neon dan pengguna di Indonesia.
+
 ## 3. Setelah deploy
 
 - Registrasi akun uji dan jalankan alur lengkap.

@@ -51,3 +51,18 @@ export const FLAG_TEXT: Record<SafetyFlag, string> = {
   on_medication: "Diskusikan program latihan ini dengan dokter yang meresepkan obat Anda.",
   fall_history: "Latihan keseimbangan memakai varian berpegangan agar lebih aman.",
 };
+
+/** Judul sesi di jadwal & halaman sesi. */
+export function sessionTitle(type: "strength" | "balance" | "flexibility", focus: string): string {
+  if (type === "balance") return "Keseimbangan";
+  if (type === "flexibility") return "Fleksibilitas";
+  if (focus === "upper_strength") return "Kekuatan tubuh atas";
+  if (focus === "lower_strength") return "Kekuatan tubuh bawah";
+  return "Kekuatan seluruh tubuh & core";
+}
+
+export const SESSION_TYPE_SHORT: Record<"strength" | "balance" | "flexibility", string> = {
+  strength: "Kekuatan",
+  balance: "Keseimbangan",
+  flexibility: "Fleksibilitas",
+};

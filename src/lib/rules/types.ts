@@ -57,3 +57,40 @@ export interface LevelResult {
   /** true jika level dibatasi L1 karena flag needs_clearance. */
   cappedByClearance: boolean;
 }
+
+/** Komponen yang punya sesi latihan sendiri (kardio hanya input level pada MVP). */
+export type TrainingComponent = Exclude<Component, "cardio">;
+
+/** Data latihan yang dibutuhkan Plan Generator (tanpa teks/visual). */
+export interface ExerciseInfo {
+  id: string;
+  component: TrainingComponent;
+  level: Level;
+  tags: string[];
+  priority: number;
+  timed: boolean;
+}
+
+export interface PlannedExercise {
+  exerciseId: string;
+  orderNo: number;
+  sets: number;
+  /** ulangan, atau detik bila isTimed */
+  repsOrSeconds: number;
+  isTimed: boolean;
+}
+
+export interface PlannedSession {
+  /** 1 = Senin … 7 = Minggu */
+  dayOfWeek: number;
+  sessionType: Exclude<SessionType, "rest">;
+  /** komponen yang levelnya disesuaikan saat sesi ini dilaporkan */
+  focus: TrainingComponent;
+  durationMin: number;
+  exercises: PlannedExercise[];
+}
+
+export interface WeeklyPlanDraft {
+  overallLevel: Level;
+  sessions: PlannedSession[];
+}

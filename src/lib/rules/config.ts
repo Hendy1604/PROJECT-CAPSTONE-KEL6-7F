@@ -64,3 +64,15 @@ export const SESSION_DOSAGE: Record<
   2: { minutes: { strength: 30, balance: 20, flexibility: 20 }, sets: 2, reps: 10, exercises: 6 },
   3: { minutes: { strength: 40, balance: 20, flexibility: 20 }, sets: 3, reps: 10, exercises: 7 },
 };
+
+/** Durasi tahan (detik) untuk gerakan bertipe tahan, per level. */
+export const HOLD_SECONDS: Record<Level, number> = { 1: 20, 2: 30, 3: 40 };
+
+/** Tag yang dikecualikan per flag keamanan (Tabel 5.2). */
+export const EXCLUDED_TAGS: Partial<Record<SafetyFlag, string[]>> = {
+  joint_issue: ["high_impact", "deep_knee_flexion"],
+  fall_history: ["no_support"],
+};
+
+/** Tambahan durasi sesi keseimbangan bila ada riwayat jatuh (menit). */
+export const FALL_HISTORY_BALANCE_EXTRA_MIN = 5;

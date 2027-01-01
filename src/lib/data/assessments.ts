@@ -1,5 +1,6 @@
 import "server-only";
 import { prisma } from "@/lib/db";
+import { ensureCurrentPlan } from "./plans";
 import {
   scoreAssessment,
   type Component,
@@ -66,9 +67,10 @@ export async function createAssessment(userId: string, input: AssessmentInput): 
         update: { level: c.level, consecutiveEasy: 0, consecutivePain: 0 },
       });
     }
-    // Jadwal minggu 1 akan dibuat Plan Generator (FR-03, sprint berikutnya).
+    // FR-03: susun (ulang) jadwal minggu berjalan dari level baru.
+    await ensureCurrentPlan(tx, userId, { refresh: true });
     return assessment;
-  });
+  }, { timeout: 15_000 });
 
   return {
     id: saved.id,

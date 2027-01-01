@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { logoutAction } from "@/app/(auth)/actions";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { requireUser } from "@/lib/auth/session";
@@ -71,17 +70,10 @@ export default async function HasilPage() {
       </p>
 
       <div className="mt-auto space-y-3 pt-8">
-        <ButtonLink href="/jadwal" aria-disabled className="pointer-events-none opacity-50">
-          Jadwal · segera hadir
-        </ButtonLink>
+        <ButtonLink href="/jadwal">Lihat jadwal mingguan</ButtonLink>
         <ButtonLink href="/assessment" variant="outline">
           Ulangi assessment
         </ButtonLink>
-        <form action={logoutAction}>
-          <Button type="submit" variant="outline">
-            Keluar
-          </Button>
-        </form>
         <p className="pt-1 text-center text-xs text-ink-soft">
           Aturan versi {assessment.ruleVersion} ·{" "}
           <Link href="/" className="underline underline-offset-4">

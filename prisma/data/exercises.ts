@@ -6,7 +6,9 @@
  *
  * level: level minimum yang sesuai (1–3).
  * tags : high_impact | deep_knee_flexion | supported | no_support | dumbbell
- * video/poster diisi setelah aset diunggah ke Cloudinary (fallback: langkah teks).
+ * youtubeId: video panduan dari kanal latihan lansia/pemula di YouTube
+ * (bahasa Inggris; langkah berbahasa Indonesia tetap ditampilkan).
+ * Video offline: letakkan file di public/videos/<id>.mp4 (lihat docs/VIDEO.md).
  */
 export interface ExerciseSeed {
   id: string;
@@ -18,6 +20,8 @@ export interface ExerciseSeed {
   priority: number;
   steps: string[];
   safetyNote: string;
+  /** ID video YouTube panduan gerakan (ditayangkan lewat youtube-nocookie). */
+  youtubeId?: string;
 }
 
 export const EXERCISES: ExerciseSeed[] = [
@@ -34,6 +38,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Tekuk siku perlahan hingga dada mendekati dinding.",
       "Dorong kembali hingga lengan lurus tanpa mengunci siku.",
     ],
+    youtubeId: "PkFu8ee6IuY",
     safetyNote: "Hentikan gerakan jika bahu atau pergelangan tangan terasa nyeri.",
   },
   {
@@ -48,6 +53,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Dorong kedua tangan ke atas hingga lengan hampir lurus.",
       "Turunkan perlahan kembali ke setinggi bahu.",
     ],
+    youtubeId: "wLzMg_6yt44",
     safetyNote: "Gunakan beban ringan; jangan melengkungkan punggung bawah.",
   },
   {
@@ -62,6 +68,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Tarik kedua siku ke belakang sambil merapatkan tulang belikat.",
       "Luruskan lengan kembali secara perlahan.",
     ],
+    youtubeId: "aSv45T0FZ3I",
     safetyNote: "Jaga punggung tetap lurus; hentikan jika punggung terasa nyeri.",
   },
   {
@@ -76,6 +83,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Mundurkan kaki hingga badan membentuk garis lurus.",
       "Tekuk siku hingga dada mendekati meja, lalu dorong kembali.",
     ],
+    youtubeId: "VbzbWcYjeTo",
     safetyNote: "Pastikan meja tidak bergeser; hentikan jika bahu terasa nyeri.",
   },
 
@@ -92,6 +100,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Silangkan tangan di dada atau pegang sandaran tangan.",
       "Berdiri perlahan, lalu duduk kembali dengan terkendali.",
     ],
+    youtubeId: "3z9ljxZxJZs",
     safetyNote: "Gunakan kursi yang tidak beroda dan menempel ke dinding.",
   },
   {
@@ -106,6 +115,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Angkat tumit perlahan hingga bertumpu pada ujung kaki.",
       "Turunkan tumit kembali secara perlahan.",
     ],
+    youtubeId: "1G3YkszbWnI",
     safetyNote: "Tetap berpegangan; hentikan jika betis kram.",
   },
   {
@@ -120,6 +130,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Turunkan pinggul perlahan hingga hampir duduk.",
       "Dorong tumit untuk berdiri kembali.",
     ],
+    youtubeId: "w2jbtOQ_bdM",
     safetyNote: "Hentikan gerakan jika sendi terasa nyeri.",
   },
   {
@@ -134,6 +145,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Angkat pinggul hingga badan lurus dari bahu ke lutut.",
       "Tahan sejenak, lalu turunkan perlahan.",
     ],
+    youtubeId: "gUmMi4FNeWo",
     safetyNote: "Jangan mendorong pinggul terlalu tinggi hingga punggung melengkung.",
   },
   {
@@ -148,6 +160,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Tekuk kedua lutut hingga lutut belakang mendekati lantai.",
       "Dorong kaki depan untuk kembali naik. Ganti sisi.",
     ],
+    youtubeId: "qeqtjIjnvHw",
     safetyNote: "Lutut depan tidak melewati ujung jari kaki; hentikan jika lutut nyeri.",
   },
 
@@ -165,6 +178,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Kencangkan perut sehingga punggung lurus dari kepala ke lutut.",
       "Tahan sambil tetap bernapas normal.",
     ],
+    youtubeId: "iDSHokfXqyA",
     safetyNote: "Jangan menahan napas; hentikan jika punggung bawah nyeri.",
   },
   {
@@ -179,6 +193,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Angkat satu lutut perlahan sambil mengencangkan perut.",
       "Turunkan dan ganti kaki secara bergantian.",
     ],
+    youtubeId: "xxf93bq9-vA",
     safetyNote: "Jaga punggung tetap tegak dan tidak bersandar.",
   },
   {
@@ -193,6 +208,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Luruskan satu tangan ke depan dan kaki berlawanan ke belakang.",
       "Tahan sejenak, kembali, lalu ganti sisi.",
     ],
+    youtubeId: "4LkJ15zyUXg",
     safetyNote: "Gunakan alas empuk di bawah lutut.",
   },
   {
@@ -207,6 +223,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Turunkan satu kaki perlahan hingga tumit menyentuh lantai.",
       "Kembalikan dan ganti kaki; punggung bawah tetap menempel lantai.",
     ],
+    youtubeId: "-DZUChWWJM4",
     safetyNote: "Hentikan jika punggung bawah terangkat atau terasa nyeri.",
   },
 
@@ -224,6 +241,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Angkat satu kaki sedikit dari lantai.",
       "Tahan, lalu ganti kaki.",
     ],
+    youtubeId: "L5x0B3uxrSg",
     safetyNote: "Selalu berlatih di dekat pegangan yang kokoh.",
   },
   {
@@ -239,6 +257,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Letakkan tumit satu kaki tepat di depan ujung jari kaki lainnya.",
       "Tahan posisi, lalu tukar posisi kaki.",
     ],
+    youtubeId: "U8lBihKCcIc",
     safetyNote: "Hentikan jika terasa pusing.",
   },
   {
@@ -253,6 +272,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Angkat lutut kanan perlahan setinggi yang nyaman, lalu turunkan.",
       "Ganti dengan lutut kiri; lakukan bergantian dengan tempo pelan.",
     ],
+    youtubeId: "6iH_6hsiOTI",
     safetyNote: "Tetap berpegangan dan berhenti bila terasa pusing.",
   },
   {
@@ -267,6 +287,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Angkat satu kaki lurus ke samping tanpa memiringkan badan.",
       "Turunkan perlahan, ulangi, lalu ganti kaki.",
     ],
+    youtubeId: "HT7_uRcPUDw",
     safetyNote: "Angkat kaki secukupnya; jaga badan tetap tegak.",
   },
   {
@@ -282,6 +303,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Angkat satu kaki tanpa berpegangan.",
       "Tahan, lalu ganti kaki. Pegang kursi bila mulai goyah.",
     ],
+    youtubeId: "R1RF1PbYSQQ",
     safetyNote: "Pastikan area sekitar bebas dari benda yang dapat membuat tersandung.",
   },
   {
@@ -296,6 +318,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Melangkah dengan tumit menyentuh ujung jari kaki belakang.",
       "Pandang lurus ke depan; lanjutkan 10 langkah lalu berbalik.",
     ],
+    youtubeId: "z_GKdFf3qv4",
     safetyNote: "Berjalanlah di dekat dinding agar mudah berpegangan.",
   },
   {
@@ -310,6 +333,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Jangkaukan satu tangan ke arah jam 12, 3, lalu 6 secara perlahan.",
       "Kembali ke tengah dan ganti kaki.",
     ],
+    youtubeId: "tsANNMN42Ck",
     safetyNote: "Hentikan dan berpegangan jika kehilangan keseimbangan.",
   },
 
@@ -327,6 +351,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Condongkan badan ke depan dengan punggung lurus.",
       "Tahan peregangan, lalu ganti kaki.",
     ],
+    youtubeId: "E5aUb73j4g4",
     safetyNote: "Regangkan hingga terasa tarikan ringan, bukan nyeri.",
   },
   {
@@ -342,6 +367,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Putar badan perlahan menjauhi dinding.",
       "Tahan, lalu ganti sisi.",
     ],
+    youtubeId: "YAtrTy1C2Fs",
     safetyNote: "Hentikan jika bahu terasa nyeri.",
   },
   {
@@ -357,6 +383,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Putar badan perlahan ke satu sisi, pegang sandaran kursi.",
       "Tahan, kembali ke tengah, lalu ganti sisi.",
     ],
+    youtubeId: "uua1qgz5Iro",
     safetyNote: "Putar secara perlahan tanpa menyentak.",
   },
   {
@@ -372,6 +399,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Mundurkan satu kaki, tumit tetap di lantai.",
       "Tekuk lutut depan hingga betis belakang terasa tertarik. Ganti kaki.",
     ],
+    youtubeId: "YTYQo4WvJHA",
     safetyNote: "Tumit belakang tetap menempel lantai.",
   },
   {
@@ -386,6 +414,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Angkat bahu ke arah telinga, putar ke belakang, lalu turunkan.",
       "Ulangi perlahan, kemudian putar ke arah depan.",
     ],
+    youtubeId: "UTT194HT78k",
     safetyNote: "Gerakkan perlahan dalam rentang yang nyaman.",
   },
   {
@@ -401,6 +430,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Angkat tangan lainnya ke atas lalu condongkan badan perlahan ke arah kursi.",
       "Tahan, kembali tegak, lalu ganti sisi.",
     ],
+    youtubeId: "gTEBlnqcJ2c",
     safetyNote: "Jangan memutar badan; regangkan hingga terasa tarikan ringan.",
   },
   {
@@ -415,6 +445,7 @@ export const EXERCISES: ExerciseSeed[] = [
       "Tarik napas sambil melengkungkan punggung ke bawah dan mengangkat kepala.",
       "Buang napas sambil membulatkan punggung ke atas.",
     ],
+    youtubeId: "LIVJZZyZ2qM",
     safetyNote: "Gerakkan dalam rentang yang nyaman.",
   },
 ];

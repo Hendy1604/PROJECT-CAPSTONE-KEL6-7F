@@ -13,7 +13,7 @@ Status: `To Do` → `Doing` → `Done`. ID mengikuti System Design & Project Pla
 | FR-04 | Halaman sesi latihan + seed latihan | Afif, Vellia | Minggu 4–5 | Done |
 | FR-05 | Form laporan pasca-sesi + API | Afif, Vita | Minggu 5 | Done |
 | FR-06 | Progression Engine | Agil, Vita | Minggu 5–6 | Done |
-| FR-07 | Dashboard riwayat & grafik | Afif, Vita | Minggu 6 | To Do |
+| FR-07 | Dashboard riwayat & grafik | Afif, Vita | Minggu 6 | Done |
 | NFR-01 | Aksesibilitas + uji SUS | Afif, Vellia | Minggu 6–7 | To Do |
 | NFR-02 | Optimasi performa (lazy-load, Lighthouse) | Hendy | Minggu 7 | To Do |
 | NFR-03 | Golden test konsistensi rule engine | Vellia, Agil | Minggu 4–6 | Doing |
@@ -37,4 +37,4 @@ Target demo: login → isi assessment → hasil level per komponen dan fokus dar
 - [x] FR-04 Halaman sesi latihan + video
 - [x] FR-05 Laporan pasca-sesi
 - [x] FR-06 Progression Engine (naik/turun/tetap/hentikan)
-- [ ] FR-07 Dashboard progres
+- [x] FR-07 Dashboard progres

@@ -2,7 +2,7 @@ import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
 import { COMPONENTS, type Component, type Level } from "@/lib/rules";
 
-type Db = Prisma.TransactionClient;
+type Db = Pick<Prisma.TransactionClient, "userComponentLevel">;
 
 /** Level terkini tiap komponen milik user (default L1 bila belum ada). */
 export async function getComponentLevels(db: Db, userId: string): Promise<Record<Component, Level>> {

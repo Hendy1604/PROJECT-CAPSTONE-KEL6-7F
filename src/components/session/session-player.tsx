@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import type { SessionDetailView } from "@/lib/data/sessions";
 import { ExerciseVideo } from "./exercise-video";
+import { ReportForm, type ReportOutcome } from "./report-form";
+import { ReportOutcomeScreen } from "./report-outcome";
 import { HoldTimer } from "./hold-timer";
 
 function dose(e: SessionDetailView["exercises"][number]) {
@@ -15,14 +17,15 @@ function dose(e: SessionDetailView["exercises"][number]) {
 
 /**
  * Alur sesi latihan (FR-04): satu gerakan per layar, sesuai mockup
- * "Gerakan 2 dari 6". Status selesai/lewati tiap gerakan dikirim bersama
- * laporan pasca-sesi.
+ * "Gerakan 2 dari 6". Gerakan yang dilewati dikirim bersama laporan
+ * pasca-sesi (FR-05).
  */
 export function SessionPlayer({ session, title }: { session: SessionDetailView; title: string }) {
   const total = session.exercises.length;
   const [index, setIndex] = useState(0);
   const [skipped, setSkipped] = useState<string[]>([]);
   const [finished, setFinished] = useState(false);
+  const [outcome, setOutcome] = useState<ReportOutcome>();
 
   function next(skip: boolean) {
     const current = session.exercises[index];
@@ -34,16 +37,17 @@ export function SessionPlayer({ session, title }: { session: SessionDetailView; 
     }
   }
 
+  if (outcome) return <ReportOutcomeScreen outcome={outcome} />;
   if (finished) {
     return (
-      <Screen eyebrow="Sesi selesai" progress={1} title="Kerja bagus!">
-        <p>
-          Anda menyelesaikan {total - skipped.length} dari {total} gerakan.
-        </p>
-        <div className="mt-auto pt-8">
-          <ButtonLink href="/jadwal">Kembali ke jadwal</ButtonLink>
-        </div>
-      </Screen>
+      <ReportForm
+        sessionId={session.id}
+        skippedExerciseIds={skipped}
+        onDone={(o) => {
+          setOutcome(o);
+          window.scrollTo({ top: 0 });
+        }}
+      />
     );
   }
 

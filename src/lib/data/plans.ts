@@ -54,20 +54,29 @@ export async function rebuildPlannedSessions(db: Db, planId: string): Promise<vo
   });
 
   const lockedDays = new Set(plan.sessions.filter((s) => s.status !== "planned").map((s) => s.dayOfWeek));
-  await db.planSession.deleteMany({ where: { weeklyPlanId: planId, status: "planned" } });
+  const plannedByDay = new Map(plan.sessions.filter((s) => s.status === "planned").map((s) => [s.dayOfWeek, s.id]));
+  const draftDays = new Set(draft.sessions.map((s) => s.dayOfWeek));
+
+  // Hari yang tidak lagi ada di pola baru (mis. level turun) dihapus.
+  const stale = [...plannedByDay].filter(([day]) => !draftDays.has(day)).map(([, id]) => id);
+  if (stale.length > 0) await db.planSession.deleteMany({ where: { id: { in: stale } } });
 
   for (const s of draft.sessions) {
     if (lockedDays.has(s.dayOfWeek)) continue;
-    await db.planSession.create({
-      data: {
-        weeklyPlanId: planId,
-        dayOfWeek: s.dayOfWeek,
-        sessionType: s.sessionType,
-        focus: s.focus,
-        durationMin: s.durationMin,
-        exercises: { create: s.exercises },
-      },
-    });
+    const fields = { sessionType: s.sessionType, focus: s.focus, durationMin: s.durationMin };
+    const existingId = plannedByDay.get(s.dayOfWeek);
+    if (existingId) {
+      // Perbarui di tempat agar ID sesi (dan tautan /sesi/:id) tetap sama.
+      await db.sessionExercise.deleteMany({ where: { planSessionId: existingId } });
+      await db.planSession.update({
+        where: { id: existingId },
+        data: { ...fields, exercises: { create: s.exercises } },
+      });
+    } else {
+      await db.planSession.create({
+        data: { weeklyPlanId: planId, dayOfWeek: s.dayOfWeek, ...fields, exercises: { create: s.exercises } },
+      });
+    }
   }
   await db.weeklyPlan.update({ where: { id: planId }, data: { overallLevel: draft.overallLevel } });
 }

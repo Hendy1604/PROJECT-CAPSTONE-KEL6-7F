@@ -67,12 +67,16 @@ Buka <http://localhost:3000>.
 src/
 ├── app/                  # halaman & Route Handler (Next.js App Router)
 │   ├── (auth)/           # /login, /register, Server Action auth
-│   ├── assessment/       # wizard assessment 4 langkah
-│   ├── hasil/            # hasil level per komponen
-│   └── api/              # /api/auth/*, /api/assessments
+│   ├── (app)/            # halaman setelah login + navigasi
+│   │   ├── assessment/   # wizard assessment 4 langkah
+│   │   ├── hasil/        # hasil level per komponen
+│   │   ├── jadwal/       # jadwal mingguan, layar program dihentikan
+│   │   ├── sesi/[id]/    # sesi latihan + video + laporan pasca-sesi
+│   │   └── progres/      # dashboard progres
+│   └── api/              # Route Handler REST (lihat docs/API.md)
 ├── components/           # komponen UI (design system MenoFit)
 ├── lib/
-│   ├── rules/            # RULE ENGINE (TypeScript murni, deterministik)
+│   ├── rules/            # RULE ENGINE: level-scorer, plan-generator, progression
 │   ├── validation/       # skema Zod bersama klien & server
 │   ├── auth/             # Better Auth + Data Access Layer
 │   └── data/             # akses database per fitur
@@ -83,17 +87,28 @@ tests/unit, tests/e2e     # Vitest & Playwright
 
 ## API
 
-| Method | Endpoint | Fungsi | Status |
-| --- | --- | --- | --- |
-| POST | `/api/auth/*` | Registrasi dan login (Better Auth) | ✅ |
-| POST | `/api/assessments` | Simpan assessment, hitung level | ✅ |
-| GET | `/api/assessments/latest` | Hasil assessment terakhir | ✅ |
-| GET | `/api/plans/current` | Jadwal minggu berjalan | ⏳ Sprint berikutnya |
-| GET | `/api/sessions/:id` | Detail sesi latihan | ⏳ |
-| POST | `/api/sessions/:id/report` | Laporan pasca-sesi + progresi | ⏳ |
-| GET | `/api/progress` | Riwayat & grafik | ⏳ |
+| Method | Endpoint | Fungsi |
+| --- | --- | --- |
+| POST | `/api/auth/*` | Registrasi dan login (Better Auth) |
+| POST | `/api/assessments` | Simpan assessment, hitung level, susun jadwal |
+| GET | `/api/assessments/latest` | Hasil assessment terakhir |
+| GET | `/api/plans/current` | Jadwal minggu berjalan (dibuat otomatis tiap minggu) |
+| POST | `/api/plans/resume` | Lanjutkan program yang dihentikan (mulai dari L1) |
+| GET | `/api/sessions/:id` | Detail sesi latihan |
+| POST | `/api/sessions/:id/report` | Laporan pasca-sesi + keputusan progresi |
+| GET | `/api/progress` | Ringkasan progres & riwayat level |
 
 Semua endpoint selain `/api/auth/*` mewajibkan sesi login (401 bila tidak).
+Detail request/response: [docs/API.md](docs/API.md).
+
+## Dokumentasi
+
+- [docs/API.md](docs/API.md): kontrak API
+- [docs/RULE-ENGINE.md](docs/RULE-ENGINE.md): aturan Level Scorer, Plan Generator, Progression Engine
+- [docs/TESTING.md](docs/TESTING.md): strategi & cara menjalankan pengujian
+- [docs/VIDEO.md](docs/VIDEO.md): daftar video panduan & cara memakai video offline
+- [docs/DEPLOY.md](docs/DEPLOY.md): deploy ke Vercel + Neon
+- [docs/WINDOWS.md](docs/WINDOWS.md): menjalankan di laptop Windows
 
 ## Progres
 
